@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculater</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+    }
+
+    h1 {
+        text-align: center;
+        color: white;
+        font-size: 40px;
+    }
+
+    body {
+        height: 100%;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        background: black;
+    }
+
+    .intro {
+        border: 1px solid grey;
+        padding: 20px;
+        border-radius: 15px;
+        background: transparent;
+        box-shadow: 0px 2px 10px rgb(93, 137, 93);
+        margin: 100px;
+    }
+
+    input {
+        width: 320px;
+        border: none;
+        padding: 20px;
+        margin: 10px;
+        background: transparent;
+        box-shadow: 0px 3px 15px gray;
+        font-size: 35px;
+        cursor: pointer;
+        text-align: right;
+        color: aliceblue;
+    }
+
+    input ::placeholder {
+        color: white;
+    }
+
+    button {
+        height: 60px;
+        width: 60px;
+        margin: 10px;
+        padding: 0;
+        border-radius: 10px;
+        border: none;
+        color: rgb(5, 13, 20);
+        font-size: larger;
+        font-weight: bolder;
+        box-shadow: -8px -8px 3px rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        background-color: rgb(255, 102, 0);
+
+    }
+</style>
+
+<body>
+
+
+    <div class="intro">
+        <h1>my calculater</h1>
+        <input type="text" id="display" readonly>
+
+        <div>
+            <button onclick="ac('ac')">ac</button>
+            <button onclick="del('del')">del</button>
+            <button onclick="adddisplay('%')">%</button>
+            <button onclick="adddisplay('/')">/</button>
+        </div>
+        <div>
+            <button onclick="adddisplay('7')">7</button>
+            <button onclick="adddisplay('8')">8</button>
+            <button onclick="adddisplay('9')">9</button>
+            <button onclick="adddisplay('*')">*</button>
+        </div>
+        <div>
+            <button onclick="adddisplay('6')">6</button>
+            <button onclick="adddisplay('5')">5</button>
+            <button onclick="adddisplay('4')">4</button>
+            <button onclick="adddisplay('-')">-</button>
+        </div>
+
+        <div>
+            <button onclick="adddisplay('3')">3</button>
+            <button onclick="adddisplay('2')">2</button>
+            <button onclick="adddisplay('1')">1</button>
+            <button onclick="adddisplay('+')">+</button>
+        </div>
+        <div>
+            <button onclick="adddisplay('00')">00</button>
+            <button onclick="adddisplay('0')">0</button>
+            <button onclick="adddisplay('.')">.</button>
+            <button onclick="calculate('=')">=</button>
+        </div>
+    </div>
+
+    <script>
+        let result = document.getElementById("display");
+
+
+        function adddisplay(value) {
+            display.value += value;
+        }
+
+
+        function ac() {
+            display.value = "";
+        }
+
+
+        function del() {
+            display.value = display.value.slice(0, -1);
+        }
+
+
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+            }
+            catch {
+                display.value = "Error";
+            }
+        }
+
+    </script>
+
+
+
+</body>
+
+</html>
